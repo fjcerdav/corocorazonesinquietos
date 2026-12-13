@@ -9,7 +9,7 @@ import base64
 
 # Configuración de página
 st.set_page_config(
-    page_title="Repertorio Coro",
+    page_title="Arreglos musicales Coro Corazones Inquietos",
     page_icon="🎵",
     layout="wide"
 )
@@ -65,7 +65,6 @@ def update_title(new_title):
 
 # Funciones auxiliares para manejo de archivos de audio
 def find_audio_file(song_dir, voz):
-    """Busca un archivo de audio para una voz específica, independientemente de la extensión"""
     if song_dir.exists():
         for ext in AUDIO_EXTENSIONS:
             file_path = song_dir / f"{voz}.{ext}"
@@ -74,16 +73,13 @@ def find_audio_file(song_dir, voz):
     return None
 
 def get_audio_path(section, name, voz):
-    """Retorna la ruta del archivo de audio si existe"""
     song_dir = AUDIOS_DIR / section / name
     return find_audio_file(song_dir, voz)
 
 def audio_exists(section, name, voz):
-    """Verifica si existe un archivo de audio para una voz"""
     return get_audio_path(section, name, voz) is not None
 
 def get_audio_format(audio_path):
-    """Determina el formato MIME del archivo de audio"""
     if audio_path is None:
         return "audio/mp3"
     ext = audio_path.suffix.lower()
@@ -185,61 +181,36 @@ def move_section_down(section_name):
         config["sections"][idx], config["sections"][idx+1] = config["sections"][idx+1], config["sections"][idx]
         save_config(config)
 
-# Función auxiliar para renderizar una canción en la tabla
+# Función auxiliar para renderizar una canción
 def render_song_row(song):
-    """Renderiza una fila de canción con sus audios"""
-    cols = st.columns([2, 1, 1, 1, 1])
-    
-    with cols[0]:
-        st.markdown(f"**{song['name']}**")
+    st.markdown(f"**{song['name']}**")
     
     for j in range(1, 5):
-        with cols[j]:
-            voz = f"voz{j}"
-            audio_path = get_audio_path(song["section"], song["name"], voz)
-            
-            if audio_path:
-                audio_file = open(audio_path, "rb")
-                audio_bytes = audio_file.read()
-                audio_format = get_audio_format(audio_path)
-                st.audio(audio_bytes, format=audio_format)
-            else:
-                st.write("—")
+        voz = f"voz{j}"
+        audio_path = get_audio_path(song["section"], song["name"], voz)
+        
+        if audio_path:
+            audio_file = open(audio_path, "rb")
+            audio_bytes = audio_file.read()
+            audio_format = get_audio_format(audio_path)
+            st.audio(audio_bytes, format=audio_format)
+        else:
+            st.write("—")
     
     st.markdown("---")
 
-# Función auxiliar para renderizar un grupo de canciones bajo un encabezado de sección
+# Función auxiliar para renderizar un grupo de canciones
 def render_section_group(section_name, songs, search_term):
-    """Renderiza un grupo de canciones de una sección específica"""
-    # Filtrar por búsqueda
     if search_term:
         songs = [s for s in songs if search_term.lower() in s["name"].lower()]
     
     if not songs:
         return
     
-    # Ordenar alfabéticamente
     songs = sorted(songs, key=lambda x: x["name"])
     
-    # Encabezado de sección
     st.markdown(f"### {section_name}")
     
-    # Headers de la tabla
-    header_cols = st.columns([2, 1, 1, 1, 1])
-    with header_cols[0]:
-        st.markdown("**Canción**")
-    with header_cols[1]:
-        st.markdown("**Voz 1**")
-    with header_cols[2]:
-        st.markdown("**Voz 2**")
-    with header_cols[3]:
-        st.markdown("**Voz 3**")
-    with header_cols[4]:
-        st.markdown("**Voz 4**")
-    
-    st.markdown("---")
-    
-    # Filas de canciones
     for song in songs:
         render_song_row(song)
 
@@ -258,7 +229,6 @@ def public_view():
             section_name = sections[i]
             
             if section_name == "Todas":
-                # Mostrar canciones agrupadas por sección, en el orden definido
                 has_songs = False
                 for sec in config["sections"]:
                     songs_in_section = [s for s in config["songs"] if s["section"] == sec]
@@ -269,35 +239,16 @@ def public_view():
                 if not has_songs:
                     st.info("No hay canciones en el repertorio")
             else:
-                # Vista de una sección específica
                 songs = [s for s in config["songs"] if s["section"] == section_name]
                 
-                # Filtrar por búsqueda
                 if search_term:
                     songs = [s for s in songs if search_term.lower() in s["name"].lower()]
                 
-                # Ordenar alfabéticamente
                 songs = sorted(songs, key=lambda x: x["name"])
                 
                 if not songs:
                     st.info("No hay canciones en esta sección")
                 else:
-                    # Headers de la tabla
-                    header_cols = st.columns([2, 1, 1, 1, 1])
-                    with header_cols[0]:
-                        st.markdown("**Canción**")
-                    with header_cols[1]:
-                        st.markdown("**Voz 1**")
-                    with header_cols[2]:
-                        st.markdown("**Voz 2**")
-                    with header_cols[3]:
-                        st.markdown("**Voz 3**")
-                    with header_cols[4]:
-                        st.markdown("**Voz 4**")
-                    
-                    st.markdown("---")
-                    
-                    # Filas de canciones
                     for song in songs:
                         render_song_row(song)
 
@@ -310,7 +261,6 @@ def admin_view():
     if "editing_song" not in st.session_state:
         st.session_state.editing_song = None
     
-    # Cambiar título
     with st.expander("📝 Cambiar Título de la Página"):
         new_title = st.text_input("Nuevo título:", value=config["title"])
         if st.button("Actualizar Título"):
@@ -321,7 +271,6 @@ def admin_view():
     
     st.markdown("---")
     
-    # Cambiar contraseña
     with st.expander("🔐 Cambiar Contraseña"):
         new_password = st.text_input("Nueva contraseña:", type="password")
         confirm_password = st.text_input("Confirmar contraseña:", type="password")
@@ -339,7 +288,6 @@ def admin_view():
     
     st.markdown("---")
     
-    # Gestión de secciones
     st.subheader("📁 Gestionar Secciones")
     
     col1, col2 = st.columns(2)
@@ -374,7 +322,6 @@ def admin_view():
     
     st.markdown("---")
     
-    # Formulario de canción (agregar o editar)
     if st.session_state.editing_song:
         song = st.session_state.editing_song
         st.subheader(f"✏️ Editando: {song['name']}")
@@ -484,7 +431,6 @@ def admin_view():
     
     st.markdown("---")
     
-    # Lista de canciones
     st.subheader("📋 Canciones Existentes")
     
     for section in config["sections"]:
@@ -504,7 +450,6 @@ def admin_view():
                         delete_song(section, song["name"])
                         st.rerun()
 
-# Página principal
 def main():
     if "authenticated" not in st.session_state:
         st.session_state.authenticated = False
