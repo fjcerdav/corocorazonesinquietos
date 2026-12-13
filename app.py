@@ -31,7 +31,7 @@ def load_config():
         with open(CONFIG_FILE, 'r', encoding='utf-8') as f:
             config = json.load(f)
             if "title" not in config:
-                config["title"] = "Repertorio Coro"
+                config["title"] = "Arreglos musicales Coro Corazones Inquietos"
                 save_config(config)
             return config
     else:
@@ -181,25 +181,29 @@ def move_section_down(section_name):
         config["sections"][idx], config["sections"][idx+1] = config["sections"][idx+1], config["sections"][idx]
         save_config(config)
 
-# Función auxiliar para renderizar una canción
+# Función auxiliar para renderizar una canción (RESTAURADO A COLUMNAS)
 def render_song_row(song):
-    st.markdown(f"**{song['name']}**")
+    cols = st.columns([2, 1, 1, 1, 1])
+    
+    with cols[0]:
+        st.markdown(f"**{song['name']}**")
     
     for j in range(1, 5):
-        voz = f"voz{j}"
-        audio_path = get_audio_path(song["section"], song["name"], voz)
-        
-        if audio_path:
-            audio_file = open(audio_path, "rb")
-            audio_bytes = audio_file.read()
-            audio_format = get_audio_format(audio_path)
-            st.audio(audio_bytes, format=audio_format)
-        else:
-            st.write("—")
+        with cols[j]:
+            voz = f"voz{j}"
+            audio_path = get_audio_path(song["section"], song["name"], voz)
+            
+            if audio_path:
+                audio_file = open(audio_path, "rb")
+                audio_bytes = audio_file.read()
+                audio_format = get_audio_format(audio_path)
+                st.audio(audio_bytes, format=audio_format)
+            else:
+                st.write("—")
     
     st.markdown("---")
 
-# Función auxiliar para renderizar un grupo de canciones
+# Función auxiliar para renderizar un grupo de canciones (SIN ENCABEZADOS DE TABLA)
 def render_section_group(section_name, songs, search_term):
     if search_term:
         songs = [s for s in songs if search_term.lower() in s["name"].lower()]
@@ -249,6 +253,7 @@ def public_view():
                 if not songs:
                     st.info("No hay canciones en esta sección")
                 else:
+                    # Renderizado directo sin encabezados de tabla
                     for song in songs:
                         render_song_row(song)
 
