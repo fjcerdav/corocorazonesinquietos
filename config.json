@@ -1,0 +1,171 @@
+{
+  "admin_password_hash": "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9",
+  "sections": [
+    "Entrada",
+    "Perdón",
+    "Gloria",
+    "Aleluya",
+    "Leccionales",
+    "Ofertorio",
+    "Santo",
+    "Cordero",
+    "Comunión",
+    "Salida",
+    "Cantos a María",
+    "Agustinianos",
+    "Villancicos"
+  ],
+  "songs": [
+    {
+      "section": "Entrada",
+      "name": "Pueblo de reyes",
+      "date_added": "2026-12-12T20:00:54.268373"
+    },
+    {
+      "section": "Entrada",
+      "name": "Venga tu reino",
+      "date_added": "2026-12-12T20:03:12.485436"
+    },
+    {
+      "section": "Perdón",
+      "name": "Señor ten piedad 6 (Fones)",
+      "date_added": "2026-12-12T20:08:31.123432"
+    },
+    {
+      "section": "Gloria",
+      "name": "Gloria Misión País (Marcelo Cid)",
+      "date_added": "2026-12-12T20:24:20.880043"
+    },
+    {
+      "section": "Aleluya",
+      "name": "Aleluya MP Cante la tierra entera",
+      "date_added": "2026-12-12T20:26:52.189155"
+    },
+    {
+      "section": "Leccionales",
+      "name": "Gloria, honor a ti Señor Jesús",
+      "date_added": "2026-12-12T20:27:27.001634"
+    },
+    {
+      "section": "Leccionales",
+      "name": "El Señor es mi pastor",
+      "date_added": "2026-12-12T20:27:42.755085"
+    },
+    {
+      "section": "Cordero",
+      "name": "Cordero Betsaida",
+      "date_added": "2026-12-12T20:33:03.019989"
+    },
+    {
+      "section": "Comunión",
+      "name": "Heme aquí",
+      "date_added": "2026-12-12T20:38:28.319378"
+    },
+    {
+      "section": "Comunión",
+      "name": "Te seguiré (estribillo)",
+      "date_added": "2026-12-12T20:41:49.648085"
+    },
+    {
+      "section": "Comunión",
+      "name": "Te seguiré (estrofas)",
+      "date_added": "2026-12-12T20:43:00.515272"
+    },
+    {
+      "section": "Ofertorio",
+      "name": "Te presentamos la vida, Señor",
+      "date_added": "2026-12-12T20:46:15.547447"
+    },
+    {
+      "section": "Santo",
+      "name": "Santo Misión País",
+      "date_added": "2026-12-12T20:47:17.527197"
+    },
+    {
+      "section": "Agustinianos",
+      "name": "Creados para ti",
+      "date_added": "2026-12-12T20:49:03.197032"
+    },
+    {
+      "section": "Agustinianos",
+      "name": "Corazón inquieto (Javier Moreno)",
+      "date_added": "2026-12-12T20:49:48.482417"
+    },
+    {
+      "section": "Comunión",
+      "name": "Hago nuevas todas las cosas",
+      "date_added": "2026-12-12T20:52:13.678927"
+    },
+    {
+      "section": "Comunión",
+      "name": "Yo soy el camino",
+      "date_added": "2026-12-12T20:54:06.003769"
+    },
+    {
+      "section": "Salida",
+      "name": "El reino de la vida",
+      "date_added": "2026-12-12T20:55:32.871514"
+    },
+    {
+      "section": "Cantos a María",
+      "name": "María, Virgen del Carmen (Misión País)",
+      "date_added": "2026-12-12T20:58:18.929267"
+    },
+    {
+      "section": "Villancicos",
+      "name": "Adeste fideles",
+      "date_added": "2026-12-12T21:03:31.117733"
+    },
+    {
+      "section": "Villancicos",
+      "name": "Canta un ángel en el cielo",
+      "date_added": "2026-12-12T21:04:19.520724"
+    },
+    {
+      "section": "Villancicos",
+      "name": "El tamborilero",
+      "date_added": "2026-12-12T21:05:14.808630"
+    },
+    {
+      "section": "Villancicos",
+      "name": "Gloria cantan en el cielo",
+      "date_added": "2026-12-12T21:06:07.322018"
+    },
+    {
+      "section": "Villancicos",
+      "name": "Noche de paz (no melodía)",
+      "date_added": "2026-12-12T21:07:26.772582"
+    },
+    {
+      "section": "Villancicos",
+      "name": "Suenen campanas",
+      "date_added": "2026-12-12T21:09:59.444460"
+    },
+    {
+      "section": "Leccionales",
+      "name": "Gloria a Ti, Señor Jesús",
+      "date_added": "2026-12-12T21:14:21.356560"
+    },
+    {
+      "section": "Ofertorio",
+      "name": "Dios y hombre",
+      "date_added": "2026-12-12T21:18:40.637387"
+    },
+    {
+      "section": "Ofertorio",
+      "name": "Dios y hombre (estrofas)",
+      "date_added": "2026-12-12T21:38:17.431278"
+    },
+    {
+      "section": "Leccionales",
+      "name": "Te alabamos Cristo, Rey de eterna gloria",
+      "date_added": "2026-12-12T21:43:29.201880"
+    },
+    {
+      "section": "Leccionales",
+      "name": "Gloria a Ti Cristo, Verbo de Dios",
+      "date_added": "2026-12-12T21:46:50.018937"
+    }
+  ],
+  "title": "Arreglos musicales Coro Corazones Inquietos"
+}
